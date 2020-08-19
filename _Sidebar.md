@@ -3,4 +3,4 @@
 - [Escapp documentation](https://github.com/ging/escapp/wiki/Escapp-Documentation)
 - [API documentation](https://github.com/ging/escapp/wiki/API-Documentation)
     - [REST API](https://github.com/ging/escapp/wiki/REST-API-Documentation)
-    - [Websockets API](https://github.com/ging/escapp/wiki/Websockets-Documentation)
+    - [Websockets API](https://github.com/ging/escapp/wiki/Websockets-API-Documentation)
