@@ -12,8 +12,9 @@
         - [Evaluation](https://github.com/ging/escapp/wiki/Evaluation)
     - [During: Conducting an escape room](https://github.com/ging/escapp/wiki/Conducting-an-escape-room)
     - [After: Evaluating an escape room](https://github.com/ging/escapp/wiki/Evaluating-an-escape-room)
+- **Developers**
+    - [API documentation](https://github.com/ging/escapp/wiki/API-Documentation)
+        - [REST API](https://github.com/ging/escapp/wiki/REST-API-Documentation)
+        - [Websockets API](https://github.com/ging/escapp/wiki/Websockets-API-Documentation)
+    - [Escapp documentation](https://github.com/ging/escapp/wiki/Escapp-Documentation)
 
-- [Escapp documentation](https://github.com/ging/escapp/wiki/Escapp-Documentation)
-- [API documentation](https://github.com/ging/escapp/wiki/API-Documentation)
-    - [REST API](https://github.com/ging/escapp/wiki/REST-API-Documentation)
-    - [Websockets API](https://github.com/ging/escapp/wiki/Websockets-API-Documentation)
