@@ -67,6 +67,7 @@ npm run dev
 ```
 
 # Deploy to production
+
 * Save SSL certificates in:
 ````
 /etc/ssl/private/key.pem
@@ -86,12 +87,13 @@ npm run start_production
 ```
 
 * [ **Optional** ] Install `forever`and run the server with `forever`:
+
 ```shell
 sudo npm install -g forever forever-monitor
 sudo npm run start_production_forever
 ```
 
-# Update escapp to the latest version
+# Update escapp to the latest version:
 
 ```
 cd escapp
