@@ -239,12 +239,12 @@ Response to a puzzle answer submission by any team member
 |content|Team interface content necessary to solve the next puzzle|
 
 
+
 ### Shift messages 
 
-Messages that all the participants of a shift receive
+Messages that all the participants of a shift receive.
 
-
-#### Team joined the escape room
+#### Team joined the escape room 
 
 A new team has joined the current shift of the escape room
 
@@ -258,7 +258,7 @@ A new team has joined the current shift of the escape room
 |ranking |Leaderboard content |
 
 
-#### Team left the escape room
+#### Team left the escape room
 
 A team has left the current shift of the escape room
 
