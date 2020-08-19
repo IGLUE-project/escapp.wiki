@@ -1,8 +1,8 @@
-#### Authentication
+## Authentication
 
 This endpoint allows you to authenticate in escapp and verify whether you are allowed to participate in an escape room at a given time
 
-##### Request
+### Request
 
 
 |Method|Endpoint|
@@ -19,7 +19,7 @@ This endpoint allows you to authenticate in escapp and verify whether you are al
 
 Instead of the password you can provide the user token
 
-###### Sample request
+#### Sample request
 
 ```javascript
 fetch("https://escapp.dit.upm.es/api/escapeRooms/1/auth", {
@@ -37,7 +37,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/auth", {
 .then(res => console.log(res));      
 ```   
 
-##### Response
+### Response
 
 |Key|Possible values|Description|
 |--- |--- |--- |
@@ -54,7 +54,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/auth", {
 |`erState|`{"puzzlesSolved":[...],"hintsAllowed": Boolean, "progress": Number, "score": Number }`|Object indicating the current state of the escape room for the team. It has two properties: puzzlesSolved, which contains an array indicating which puzzles have been completed by the team (including the puzzle's name, number, solution, and success message);  hintsAllowed, a boolean indicating whether the team can request any more hints; progress, the percentage of puzzles solved, and score, the total score of the participant according to the grading rubric set up by the teacher.|
 
 
-###### Sample response
+#### Sample response
 
 ```javascript
 {
@@ -79,14 +79,12 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/auth", {
 }
 ```        
     
-
-* * *
-
-#### Participation
+ 
+## Participation
 
 This endpoint allows you to start participating in an escape room without a need to hit the start button in escapp
 
-##### Request
+### Request
 
 |Method|Endpoint|
 |--- |--- |
@@ -102,7 +100,7 @@ This endpoint allows you to start participating in an escape room without a need
 
 Instead of the password you can provide the user token
 
-###### Sample request
+#### Sample request
 
 ```javascript
 fetch("https://escapp.dit.upm.es/api/escapeRooms/1/start", {
@@ -120,7 +118,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/start", {
 .then(res => console.log(res));      
 ```    
 
-##### Response
+### Response
 
 |Key|Possible values|Description|
 |--- |--- |--- |
@@ -137,7 +135,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/start", {
 |`erState`|`{"puzzlesSolved":[...],"hintsAllowed": Boolean, "progress": Number, "score": Number }`|Object indicating the current state of the escape room for the team. It has two properties: puzzlesSolved, which contains an array indicating which puzzles have been completed by the team (including the puzzle's name, number, solution, and success message);  hintsAllowed, a boolean indicating whether the team can request any more hints; progress, the percentage of puzzles solved, and score, the total score of the participant according to the grading rubric set up by the teacher.|
 
 
-###### Sample response
+#### Sample response
 ```javascript
 {
     "code": "OK",
@@ -154,11 +152,11 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/start", {
 }
 ```
 
-#### Puzzles
+## Puzzles
 
 This endpoint allows you to solve puzzles remotely without a need to access escapp's team interface
 
-##### Request
+### Request
 
 |Name|Method|Endpoint|Solution|
 |--- |--- |--- |--- |
@@ -194,7 +192,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/puzzles/1/submit", {
 .then(res => console.log(res));
 ```
 
-##### Response
+### Response
 
 |Key|Possible values|Description|
 |--- |--- |--- |
@@ -213,7 +211,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/puzzles/1/submit", {
 
 
 
-###### Sample response
+#### Sample response
 
 ```javascript
 
