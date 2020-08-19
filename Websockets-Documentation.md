@@ -20,7 +20,7 @@ var socket = io(SERVER_URL, {query: {
  }});
 
 ```
-The ``SERVER_URL``should be using the `ws://` protocol in development and the `wss:// protocol in production.
+The ``SERVER_URL``should be using the `ws://` protocol in development and the `wss://` protocol in production.
 ## Outgoing messages
 
 Messages sent from the client to the server through the Websockets API.
@@ -41,6 +41,7 @@ Submits an answer to a puzzle on behalf of the whole team
 **Payload**:
 
 |Key|Description|
+|---|---|
 |puzzleOrder|Order that the puzzle occupies in the escaper room puzzle list|
 |sol|Answer to the puzzle provided by the player|
 
