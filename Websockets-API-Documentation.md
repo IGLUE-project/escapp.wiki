@@ -1,7 +1,11 @@
 
+The Websockets API allows to connect web applications (compatible with the ws/wss protocol) to Escapp in real-time, allowing participants not only to solve puzzles from outside Escapp but also to synchronize their progress with their team mates and to receive notifications in real-time (messages from the teacher, changes in the leaderboard, new puzzles solved by their team members, new hints obtained by their team members, etc.)
+ Add a custom footer
+
 ## Connection
 
 In order to connect to the WebSockets API you need the `socket.io` library. You can add it by inserting this line in your HTML.
+
 
 ```html
 <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.3.0/socket.io.slim.js"></script>
@@ -13,14 +17,23 @@ Then, you need to establish the connection:
 
 var socket = io(SERVER_URL, {query: {
     "escapeRoom": ESCAPE_ROOM_ID,
-    email: STUDENT_EMAIL,
-    token: STUDENT_TOKEN,
+    "email": STUDENT_EMAIL,
+    "token": STUDENT_TOKEN,
     // Optional (if you don't have the token)
-    password: STUDENT_PASSWORD
+    "password": STUDENT_PASSWORD
  }});
 
 ```
 The ``SERVER_URL``should be using the `ws://` protocol in development and the `wss://` protocol in production.
+
+
+---
+**NOTE**
+
+In order to establish a connection to the Websockets API for an escape room participant, no HTTP sessions with any other user should be open in Escapp in the same browser. Take into account that the API is only for participants, so you need to provide student credentials in order to make use (even in testing mode) of the API.
+
+---
+
 ## Outgoing messages
 
 Messages sent from the client to the server through the Websockets API.
