@@ -66,7 +66,7 @@ PORT=80
 npm run dev
 ```
 
-## Deploy to production
+# Deploy to production
 * Save SSL certificates in:
 ````
 /etc/ssl/private/key.pem
@@ -80,6 +80,7 @@ export NODE_ENV=production
 ```
 
 * Run the server:
+
 ```shell
 npm run start_production
 ```
@@ -91,6 +92,7 @@ sudo npm run start_production_forever
 ```
 
 # Update escapp to the latest version
+
 ```
 cd escapp
 git pull origin master
