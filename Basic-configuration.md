@@ -11,5 +11,5 @@ The first step in the creation of an educational escape room in the Escapp platf
 9. **Escape room password**: Regardless of whether your escape room is visible in the home page or not, you can add a password to restrict the access to the escape room. Only students with the right password will be able to enroll 
 10. **Thumbnail**: Provide a picture to show as thumbnail in the Escapp home page
 
-After saving the first step for the first time, you can leave the process at any given time and come back later. You can see how far along you are at all times in the progress bar at the bottom of the page. You can move throughout all the steps using the previous and next buttons at the bottom of each step or using the dropdown menu in the breadcrumbs at the top of the page. 
+Once you are done you can save the data by clicking "save", if you want to stay on the same page, or "next" if you want to move on to the next step. After saving the first step for the first time, you can leave the process at any given time and come back later. You can see how far along you are at all times in the progress bar at the bottom of the page. You can move throughout all the steps using the previous and next buttons at the bottom of each step or using the dropdown menu in the breadcrumbs at the top of the page. 
  
