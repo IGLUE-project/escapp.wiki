@@ -1,4 +1,4 @@
-# Dependencies
+## Dependencies
 
 * Install [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 ```
@@ -17,11 +17,11 @@ sudo apt -y install nodejs
 sudo apt-get update
 sudo apt-get install postgresql postgresql-contrib
 ````
-# External services
+## External services
 * Create a [Sendgrid](https://sendgrid.com) account.
 * Create a [Cloudinary account](https://cloudinary.com) account.
 
-# Download and install Escapp
+## Download and install Escapp
 * Clone this repository:
 ```shell
 git clone http://github.com/ging/escapp
@@ -66,7 +66,7 @@ PORT=80
 npm run dev
 ```
 
-# Deploy to production
+## Deploy to production
 
 * Save SSL certificates in:
 ````
@@ -93,7 +93,7 @@ sudo npm install -g forever forever-monitor
 sudo npm run start_production_forever
 ```
 
-# Update escapp to the latest version:
+## Update escapp to the latest version
 
 ```
 cd escapp
