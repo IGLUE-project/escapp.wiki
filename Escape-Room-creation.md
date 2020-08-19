@@ -13,4 +13,3 @@ By clicking on the '+' button, you can create a new educational escape room. You
 7. [Class interface](https://github.com/ging/escapp/wiki/Class-interface)
 8. [Evaluation](https://github.com/ging/escapp/wiki/Evaluation)
 
-After saving the first step for the first time, you can leave the process at any given time and come back later. You can see how far along you are at all times in the progress bar at the bottom of the page. You can move throughout all the steps using the previous and next buttons at the bottom of each step or using the dropdown menu in the breadcrumbs at the top of the page. 
