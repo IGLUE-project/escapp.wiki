@@ -238,9 +238,11 @@ Response to a puzzle answer submission by any team member
 |erState|Escape room state object including the number of puzzles solved, the leaderboard, the progress, etc.|
 |content|Team interface content necessary to solve the next puzzle|
 
+
 ### Shift messages 
 
 Messages that all the participants of a shift receive
+
 
 #### Team joined the escape room
 
@@ -285,6 +287,7 @@ A new participant of another team has joined the current shift of the escape roo
 |teamId | Id of the team to which the new participant belongs|
 |ranking |Leaderboard content |
 
+
 #### Participant left the escape room
 
 A participant of another team has left the current shift of the escape room
@@ -308,6 +311,7 @@ The teacher has initiated the shift
 
 **Payload**: None
 
+
 #### Shift stops
 
 The teacher has stopped the shift
@@ -315,6 +319,7 @@ The teacher has stopped the shift
 **Message type**: `STOP`
 
 **Payload**: None
+
 
 #### Leapfrogging
 
