@@ -25,8 +25,8 @@ Instead of the password you can provide the user token
 fetch("https://escapp.dit.upm.es/api/escapeRooms/1/auth", {
     "method": "POST",
     "body": JSON.stringify({
-        "email": "admin@upm.es",
-        "password" : "\*\*\*\*\*\*\*\*"
+        "email": "student@school.edu",
+        "password" : "******"
     }),
     "headers": {
         "Content-type": "application/json",
@@ -64,14 +64,14 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/auth", {
     "participation": "PARTICIPANT",
     "msg": "You are a participant of this escape room",
     "erState": {
-        "puzzlesSolved": \[{
+        "puzzlesSolved": [{
             "order": 1,
             "name": "Arrancar app",
             "msg": "OK",
             "solution": "Screen1",
         },
         ...
-        \],
+        ],
         "hintsAllowed": true,
         "progress": 20,
         "score": 50,
@@ -108,8 +108,8 @@ Instead of the password you can provide the user token
 fetch("https://escapp.dit.upm.es/api/escapeRooms/1/start", {
     "method": "POST",
     "body": JSON.stringify({
-        "email": "admin@upm.es",
-        "password" : "\*\*\*\*\*\*\*\*"
+        "email": "student@school.edu",
+        "password" : "******"
     }),
     "headers": {
         "Content-type": "application/json",
@@ -146,7 +146,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/start", {
     "participation": "PARTICIPANT",
     "msg": "You are a participant of this escape room",
     "erState": {
-        "puzzlesSolved": \[\],
+        "puzzlesSolved": [...],
         "hintsAllowed": true,
         "progress": 0,
         "score": 0
@@ -183,7 +183,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/puzzles/1/submit", {
     "method": "POST",
     "body": JSON.stringify({
         "email": "student@school.edu",
-        "password" : "\*\*\*\*\*\*\*\*",
+        "password" : "*******",
         "solution": "1234"
     }),
     "headers": {
@@ -225,14 +225,14 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/puzzles/1/submit", {
     "participation": "PARTICIPANT",
     "msg": "You are a participant of this escape room",
     "erState": {
-        "puzzlesSolved": \[{
+        "puzzlesSolved": [{
         "order": 1,
         "name": "Arrancar app",
         "msg": "OK",
         "solution": "Screen1",
     },
     ...
-    \],
+    ],
         "hintsAllowed": true,
         "progress": 20,
         "score": 50
