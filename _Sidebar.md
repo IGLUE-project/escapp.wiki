@@ -1,0 +1,6 @@
+- [Home](https://github.com/ging/escapp/wiki)
+- [User manual](https://github.com/ging/escapp/wiki/Manual_Intro)
+- [Escapp documentation](https://github.com/ging/escapp/wiki/Docs)
+- [API documentation](https://github.com/ging/escapp/wiki/API)
+    - [REST API](https://github.com/ging/escapp/wiki/REST_API)
+    - [Websockets API](https://github.com/ging/escapp/wiki/Websockets_API)
