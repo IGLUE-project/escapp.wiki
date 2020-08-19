@@ -44,7 +44,7 @@ fetch("https://escapp.dit.upm.es/api/escapeRooms/1/auth", {
 |`code`|`OK`|The answer provided for the puzzle is correct|
 |`code`|`NOK`|The answer provided for the puzzle is incorrect|
 |`authentication`|Boolean|Whether the authentication parameters are correct or not|
-|`participation`|PARTICIPANT|You are a participant of this escape room and the shift you signed up for is active|
+|`participation`|`PARTICIPANT`|You are a participant of this escape room and the shift you signed up for is active|
 |`participation`|`TOO_LATE`|You are a participant of this escape room but the shift you signed up for is finished or you have run out of time|
 |`participation`|`NOT_ACTIVE`|You are a participant of this escape room but the shift you signed up for has not started yet|
 |`participation`|`NOT_STARTED`|You are a participant of this escape room but you have not hit the start button on the escapp platform or started via API|
