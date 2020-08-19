@@ -1,5 +1,4 @@
-- [Home](https://github.com/ging/escapp/wiki)
-- [User manual](https://github.com/ging/escapp/wiki/User-Manual)
+- **User manual**
     - [Sign up/Login](https://github.com/ging/escapp/wiki/Register)
     - [Before: Creating an Escape room](https://github.com/ging/escapp/wiki/Escape-Room-creation)
         - [Basic configuration](https://github.com/ging/escapp/wiki/Basic-configuration)
