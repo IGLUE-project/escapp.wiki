@@ -1,5 +1,3 @@
-# escapp
-
 
 Educational escape rooms are emerging as a new type of learning activity with the potential to enhance students' learning through highly engaging experiences.  However, conducting educational escape rooms effectively is very complex and there are no software tools available for this purpose. This lack of support is hindering the widespread use and adoption of these activities. 
 
