@@ -1,5 +1,6 @@
 - **User manual**
-    - [Sign up/Login](https://github.com/ging/escapp/wiki/Register)
+  - [Sign up/Login](https://github.com/ging/escapp/wiki/Register)
+  - **Teacher manual**
     - [Before: Creating an Escape room](https://github.com/ging/escapp/wiki/Escape-Room-creation)
         - [Basic configuration](https://github.com/ging/escapp/wiki/Basic-configuration)
         - [Shift creation](https://github.com/ging/escapp/wiki/Shift-creation)
@@ -9,8 +10,12 @@
         - [Team interface](https://github.com/ging/escapp/wiki/Team-interface)
         - [Class interface](https://github.com/ging/escapp/wiki/Class-interface)
         - [Evaluation](https://github.com/ging/escapp/wiki/Evaluation)
+    - [Before: Sharing an Escape room](https://github.com/ging/escapp/wiki/Escape-Room-sharing)
     - [During: Conducting an escape room](https://github.com/ging/escapp/wiki/Conducting-an-escape-room)
     - [After: Evaluating an escape room](https://github.com/ging/escapp/wiki/Evaluating-an-escape-room)
+  - **Student manual**
+    - [Before: Enrollment](https://github.com/ging/escapp/wiki/Student-enrollment)
+    - [During: Playing an escape room](https://github.com/ging/escapp/wiki/Playing-an-escape-room)
 - **Developers**
     - [API documentation](https://github.com/ging/escapp/wiki/API-Documentation)
         - [REST API](https://github.com/ging/escapp/wiki/REST-API-Documentation)
