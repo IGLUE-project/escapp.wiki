@@ -21,4 +21,5 @@
         - [REST API](https://github.com/ging/escapp/wiki/REST-API-Documentation)
         - [Websockets API](https://github.com/ging/escapp/wiki/Websockets-API-Documentation)
     - [Escapp documentation](https://github.com/ging/escapp/wiki/Escapp-Documentation)
-
+- **Other**
+    - [Related projects](https://github.com/ging/escapp/wiki/Related-projects)
