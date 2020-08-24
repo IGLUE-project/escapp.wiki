@@ -8,7 +8,7 @@ In addition, there is a circle next to each participant's name. If it's red, it 
 
 Once everything's set, you have to manually start the shift. A yellow "start" button will appear on the left menu of the escape room profile page that you can click to initiate the shift. You can also start by clicking on the shift on the escape room profile page, and hitting the play button. Once you start, you will immediately be taken to the class interface, that you can screen in the classroom or share on your video conference call for everyone to see.
 
-![Shift dialog](https://raw.githubusercontent.com/ging/escapp/master/doc/action_shifts.png)
+![Shift dialog](https://raw.githubusercontent.com/ging/escapp/master/doc/action_shifts.jpg)
 
 If something goes wrong and you need to restart the shift, you will be able to do so from the shift dialog that pops up when clicking on the shift in the escape room profile page. Note that the progress of all the teams will be lost if you restart the shift.
 
