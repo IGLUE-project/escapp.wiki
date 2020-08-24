@@ -21,7 +21,7 @@ Escapp is a web platform that allows teachers to conduct effective and highly en
   - **Student manual**
     - [Before: Enrollment](https://github.com/ging/escapp/wiki/Student-enrollment)
     - [During: Playing an escape room](https://github.com/ging/escapp/wiki/Playing-an-escape-room)
-- **Developers**
+- **Documentation for developers**
     - [Setup and installation](https://github.com/ging/escapp/wiki/Installation)
     - [API documentation](https://github.com/ging/escapp/wiki/API-Documentation)
         - [REST API](https://github.com/ging/escapp/wiki/REST-API-Documentation)
