@@ -16,7 +16,7 @@ In addition, if you chose option 3, you need to provide the following:
 * **MoodleXML**: Provide a file with a pool of questions, which will be used to generate the quiz that students need to pass in order to get a hint. This file needs to be in the Moodle XML format. You can create it using Moodle or some other tool such as [Quiz converter](https://sonsoleslp.github.io/quiz-converter/).
 * **Number of questions**: Number of questions out of the pool provided that will be displayed in each quiz.
 * **Number of correct answers**: Number of questions that students need to answer correctly in order to obtain a hint.
-* **Feedback**: Whether you want to students to know what the right answers are to the questions in the quiz once they answer them.
+* **Feedback**: Whether you want students to know what the right answers are to the questions in the quiz once they answer them.
 
 
 
