@@ -1,0 +1,2 @@
+![Team interface while playing](https://raw.githubusercontent.com/ging/escapp/master/doc/student_team_interface.png)
+![Information](https://raw.githubusercontent.com/ging/escapp/master/doc/play_info.png)
