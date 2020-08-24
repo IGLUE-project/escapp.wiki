@@ -6,7 +6,7 @@ In addition, there is a circle next to each participant's name. If it's red, it 
 
 ![Roll call](https://raw.githubusercontent.com/ging/escapp/master/doc/participants.png)
 
-Once everything's set, you have to manually start the turn. If you are on schedule, a yellow "start" button will appear on the left menu of the escape room profile page that you can click to initiate the shift. You can also start by clicking on the shift on the escape room profile page, and hitting the play button. Once you start, you will immediately be taken to the class interface, that you can screen in the classroom or share on your videoconferencing call.
+Once everything's set, you have to manually start the shift. A yellow "start" button will appear on the left menu of the escape room profile page that you can click to initiate the shift. You can also start by clicking on the shift on the escape room profile page, and hitting the play button. Once you start, you will immediately be taken to the class interface, that you can screen in the classroom or share on your video conference call for everyone to see.
 
 ![Shift dialog](https://raw.githubusercontent.com/ging/escapp/master/doc/action_shifts.png)
 
@@ -14,9 +14,9 @@ If something goes wrong and you need to restart the shift, you will be able to d
 
 ## Real-time analytics
 
-While students play you can monitor their progress using the learning analytics feature. From the escape room profile you can click the "Learning analytics" link to access the analytics dashboard.  First, you will see a summary of the overall status of the escape room. You can filter by shift to see the analytics for each specific shift or for the whole escape room. You can click on the different sections to see different visualizations. The most useful one during an educational escape room is the "Timeline". Since you can see how much a team has taken to complete each puzzle as well as each hint request. 
+While students play you can monitor their progress using the learning analytics feature. From the escape room profile you can click the "Learning analytics" link to access the analytics dashboard.  First, you will see a summary of the overall status of the escape room. You can filter by shift to see the analytics for each specific shift or for the whole escape room. You can click on the different sections to see different visualizations. The most useful one during an educational escape room is the "Timeline" since it allows you to see how much a team has taken to complete each puzzle as well as each hint request. 
 
-![Shift dialog](https://raw.githubusercontent.com/ging/escapp/master/doc/timeline.png)
+![Timeline](https://raw.githubusercontent.com/ging/escapp/master/doc/timeline.png)
 
 ## Sending notifications
 
@@ -24,5 +24,5 @@ Moreover, if you see that a team is lagging and you want to help them or if you 
 
 ## Finishing up
 
-Once the time is up (because the countdown is over or because you decide the game is over), you have to stop the shift by clicking the stop button in the escape room profile page, in the shift dialog if you click on the shift name, or in the class interface.
+Once the time is up (because the countdown is over or because you decide the game is over), you have to stop the shift by clicking the stop button in the escape room profile page, in the shift dialog that pops up if you click on the shift name, or in the class interface.
 
