@@ -1,8 +1,8 @@
-Once you enter Escapp, you will see the educational escape rooms that you have already created (if any).
+Once you [sign up in Escapp](https://github.com/ging/escapp/wiki/Register), you can log in and start creating your own educational escape rooms. If you already have an account, you will see the educational escape rooms that you have already created (if any) on the home page.
 
-![Index page](https://raw.githubusercontent.com/ging/escapp/master/doc/index.png)
+![Home page](https://raw.githubusercontent.com/ging/escapp/master/doc/index.png)
 
-By clicking on the '+' button, you can create a new educational escape room. You'll need to follow an eight-step form that will guide you through the process of creating an escape room:
+By clicking on the '+' button, you can create a new educational escape room. You will then follow an eight-step form that will guide you through the process of creating an escape room:
 
 1. [Basic configuration](https://github.com/ging/escapp/wiki/Basic-configuration)
 2. [Shift creation](https://github.com/ging/escapp/wiki/Shift-creation)
