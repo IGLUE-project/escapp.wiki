@@ -9,7 +9,7 @@ If you choose option 1, you can skip to the next step since no more setup is nee
 If you choose option 2 or 3, you might set up the following parameters of the hint strategy selected:
 * **Hint limit**: Choose the maximum number of hints that each team of students can get throughout the whole escape room. Leave it blank if you do not want to set a limit.
 * **Hint frequency**: Choose how much time students need to wait for after obtaining a hint in order to ask for a new one. Leave it blank if you do not want students to have to wait.
-* **Allow manual hints**: If after obtaining all the hints that you established in the previous step a team of students still needs help, you can enable the option of telling them to ask the teacher for a customized hint. This is not feasible in autonomous shits since there needs to be communication between students and teachers during the escape room for this option to work.
+* **Allow manual hints**: If after obtaining all the hints that you established in the previous step for a specific puzzle a team of students still needs help, you can enable the option of telling them to ask the teacher for a customized hint. This is not feasible in autonomous shits since there needs to be communication between students and teachers during the escape room for this option to work.
 
 In addition, if you chose option 3, you need to provide the following:
 
