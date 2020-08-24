@@ -1,8 +1,8 @@
 The fourth step of creating an educational escape room in Escapp deals with the hint strategy taken in the escape room. Currently, three overall strategies are supported in Escapp.
 
 1. **No hints**: Students will not be able to request hints using Escapp.
-2. **Free hints**: Students will be able to request a hint at no cost whenever they get stuck
-2. **Quiz-enabled hints**: Students will be able to request a hint only if they pass a small quiz that you need to create
+2. **Free hints**: Students will be able to request a hint at no cost whenever they get stuck.
+2. **Quiz-enabled hints**: Students will be able to request a hint only if they pass a small quiz that you need to create.
 
 If you choose option 1, you can skip to the next step since no more setup is needed.
 
