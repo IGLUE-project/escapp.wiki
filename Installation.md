@@ -60,6 +60,10 @@ CLOUDINARY_URL=...
 SENDGRID_API_KEY=...
 APP_NAME=myserverurl.com
 PORT=80
+HTTPS_PRIVATE_KEY=/etc/ssl/private/key.pem
+HTTPS_CERTIFICATE=/etc/ssl/certs/cert.pem
+HTTPS_CA_CERT=/etc/ssl/certs/DigiCertCA.pem
+
 ```
 * Run the server in development mode
 ```
@@ -68,7 +72,7 @@ npm run dev
 
 ## Deploy to production
 
-* Save SSL certificates in:
+* Save SSL certificates in or change the corresponding paths in the .env file:
 ````
 /etc/ssl/private/key.pem
 /etc/ssl/certs/cert.pem
@@ -86,11 +90,11 @@ export NODE_ENV=production
 npm run start_production
 ```
 
-* [ **Optional** ] Install `forever`and run the server with `forever`:
+* [ **Optional** ] Install `pm2` and run the server with it:
 
 ```shell
-sudo npm install -g forever forever-monitor
-sudo npm run start_production_forever
+sudo npm install -g pm2
+sudo npm run start_production_pm2
 ```
 
 ## Update escapp to the latest version
@@ -100,6 +104,6 @@ cd escapp
 git pull origin master
 npm install
 npm run migrate_local
-sudo forever stopall
-sudo npm run start_production_forever
+sudo pm2 stop 0
+sudo npm run start_production_pm2
 ```
