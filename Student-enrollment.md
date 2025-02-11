@@ -1,4 +1,4 @@
-In order to participate in an educational escape room via Escapp you first need to [register](https://github.com/ging/wiki/Register) to create an account and log in.
+In order to participate in an educational escape room via Escapp you first need to [register](https://github.com/ging/escapp/wiki/Register) to create an account and log in.
 
 You will then see all the escape rooms available for you to join and the ones in which you are already enrolled. You can click on the escape room you want to join or use the link or QR code provided by your teacher. If your teacher has chosen the escape room to be private, you will only be able to access through the link or QR code. You will be asked to confirm that you want to join the escape room: 
 

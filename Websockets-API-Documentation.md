@@ -162,9 +162,9 @@ Messages sent to individual participants
 |Key|Description|
 |---|---|
 |code|Response code. `OK` if everything goes fine. `NOK` if something fails|
-|authentication|Authentication code. Check the [REST API docs](https://github.com/ging/wiki/REST-API-Documentation#response) for more info|
+|authentication|Authentication code. Check the [REST API docs](https://github.com/ging/escapp/wiki/REST-API-Documentation#response) for more info|
 |token|User token|
-|participation|Participation code. Check the [REST API docs](https://github.com/ging/wiki/REST-API-Documentation#response) for more info|
+|participation|Participation code. Check the [REST API docs](https://github.com/ging/escapp/wiki/REST-API-Documentation#response) for more info|
 |msg|Message indicating whether there was an error|
 |erState|Escape room state object including the number of puzzles solved, the leaderboard, the progress, etc.|
 |connectedMembers|Number of team members currently connected to the Websocket API|
@@ -208,8 +208,8 @@ Response to the `START_PLAYING` message (whether sent via the Websocket API, the
 |Key|Description|
 |--- |--- |
 |code|Response code. `OK` if everything goes fine. `NOK` if something fails|
-|authentication|Authentication code. Check the [REST API docs](https://github.com/ging/wiki/REST-API-Documentation#response) for more info|
-|participation|Participation code. Check the [REST API docs](https://github.com/ging/wiki/REST-API-Documentation#response) for more info|
+|authentication|Authentication code. Check the [REST API docs](https://github.com/ging/escapp/wiki/REST-API-Documentation#response) for more info|
+|participation|Participation code. Check the [REST API docs](https://github.com/ging/escapp/wiki/REST-API-Documentation#response) for more info|
 |msg|Message indicating whether there was an error|
 |erState|Escape room state object including the number of puzzles solved, the leaderboard, the progress, etc.|
 
@@ -224,8 +224,8 @@ Response to a hint request by any team member
 |Key|Description|
 |--- |--- |
 |code|Response code. `OK` if everything goes fine. `NOK` if something fails|
-|authentication|Authentication code. Check the [REST API docs](https://github.com/ging/wiki/REST-API-Documentation#response) for more info|
-|participation|Participation code. Check the [REST API docs](https://github.com/ging/wiki/REST-API-Documentation#response) for more info|
+|authentication|Authentication code. Check the [REST API docs](https://github.com/ging/escapp/wiki/REST-API-Documentation#response) for more info|
+|participation|Participation code. Check the [REST API docs](https://github.com/ging/escapp/wiki/REST-API-Documentation#response) for more info|
 |hintOrder|Number of hint received|
 |puzzleOrder|Number of puzzle to which the hint received belongs|
 |category|Category to which the hint belongs|
@@ -243,8 +243,8 @@ Response to a puzzle answer submission by any team member
 |Key|Description|
 |--- |--- |
 |code|Response code. `OK` if everything goes fine. `NOK` if something fails|
-|authentication|Authentication code. Check the [REST API docs](https://github.com/ging/wiki/REST-API-Documentation#response) for more info|
-|participation|Participation code. Check the [REST API docs](https://github.com/ging/wiki/REST-API-Documentation#response) for more info|
+|authentication|Authentication code. Check the [REST API docs](https://github.com/ging/escapp/wiki/REST-API-Documentation#response) for more info|
+|participation|Participation code. Check the [REST API docs](https://github.com/ging/escapp/wiki/REST-API-Documentation#response) for more info|
 |correctAnswer|`true` if the submitted answer was correct, `false` otherwise|
 |puzzleOrder|Order that the puzzle occupies in the escaper room puzzle list|
 |msg|Message explaining the result obtained|
