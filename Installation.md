@@ -43,6 +43,17 @@ grant all privileges on database escapp_prod to loguser;
 \q
 exit
 ````
+* Configure environment variables in `.env` file:
+```shell
+DATABASE_URL=postgres://loguser:xxxxxx@localhost/escapp_prod
+CLOUDINARY_URL=...
+SENDGRID_API_KEY=...
+APP_NAME=myserverurl.com
+PORT=80
+HTTPS_PRIVATE_KEY=/etc/ssl/private/key.pem
+HTTPS_CERTIFICATE=/etc/ssl/certs/cert.pem
+HTTPS_CA_CERT=/etc/ssl/certs/DigiCertCA.pem
+```
 
 * Create database tables:
 ```shell
@@ -53,18 +64,7 @@ npm run migrate_local
 ```shell
 npm run seed_local
 ```
-* Configure environment variables in `.env` file:
-```shell
-DATABASE_URL=postgres://xxxxxx@localhost/escapp_prod
-CLOUDINARY_URL=...
-SENDGRID_API_KEY=...
-APP_NAME=myserverurl.com
-PORT=80
-HTTPS_PRIVATE_KEY=/etc/ssl/private/key.pem
-HTTPS_CERTIFICATE=/etc/ssl/certs/cert.pem
-HTTPS_CA_CERT=/etc/ssl/certs/DigiCertCA.pem
 
-```
 * Run the server in development mode
 ```
 npm run dev
