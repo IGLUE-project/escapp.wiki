@@ -4,11 +4,11 @@ If you have created an escape room with a synchronous shift, you need to manuall
 
 In addition, there is a circle next to each participant's name. If it's red, it means that they are offline; if it's yellow, they are waiting to start playing, and if it's green, they are already playing. You can wait until everyone's circle is yellow to start the escape room. Alternatively, you can see the participant list by team, by clicking on the button that says "see by team", or by directly accessing the "Teams" section from the escape room profile page. Team names also have a small circle by their name with the same color code if at least one of the members is connected. If you are conducting a remote educational escape room, you might want to use an external videoconference software to communicate with students and to ensure that everyone's ready.
 
-![Roll call](https://raw.githubusercontent.com/ging/escapp/master/doc/participants.png)
+![Roll call](https://raw.githubusercontent.com/IGLUE-project/master/doc/participants.png)
 
 Once everything's set, you have to manually start the shift. A yellow "start" button will appear on the left menu of the escape room profile page that you can click to initiate the shift. You can also start by clicking on the shift on the escape room profile page, and hitting the play button. Once you start, you will immediately be taken to the class interface, that you can screen in the classroom or share on your video conference call for everyone to see.
 
-![Shift dialog](https://raw.githubusercontent.com/ging/escapp/master/doc/action_shifts.jpg)
+![Shift dialog](https://raw.githubusercontent.com/IGLUE-project/master/doc/action_shifts.jpg)
 
 If something goes wrong and you need to restart the shift, you will be able to do so from the shift dialog that pops up when clicking on the shift in the escape room profile page. Note that the progress of all the teams will be lost if you restart the shift.
 
@@ -16,7 +16,7 @@ If something goes wrong and you need to restart the shift, you will be able to d
 
 While students play you can monitor their progress using the learning analytics feature. From the escape room profile you can click the "Learning analytics" link to access the analytics dashboard.  First, you will see a summary of the overall status of the escape room. You can filter by shift to see the analytics for each specific shift or for the whole escape room. You can click on the different sections to see different visualizations. The most useful one during an educational escape room is the "Timeline" since it allows you to see how much a team has taken to complete each puzzle as well as each hint request. 
 
-![Timeline](https://raw.githubusercontent.com/ging/escapp/master/doc/timeline.png)
+![Timeline](https://raw.githubusercontent.com/IGLUE-project/master/doc/timeline.png)
 
 ## Sending notifications
 

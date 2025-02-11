@@ -6,4 +6,4 @@ The sixth step of creating an educational escape room in Escapp allows you to cu
 
 You can add as many content blocks as you want, reorder them, and delete them. In addition, by clicking on the settings icon of each block you can choose when its content is displayed. It can be visible to students throughout the whole escape room, only while they are working on certain puzzles, or only when they complete the escape room.
 
-![Team interface](https://raw.githubusercontent.com/ging/escapp/master/doc/team_interface.png)
+![Team interface](https://raw.githubusercontent.com/IGLUE-project/master/doc/team_interface.png)

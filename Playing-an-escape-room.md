@@ -2,7 +2,7 @@ When the shift of the educational escape room in which you have enrolled starts,
 
 You will be directed to a page in which (part of) the content of the escape room is displayed and from where you can perform a series of actions related to your participation. Below is an example of what this page might look like:
 
-![Team interface while playing](https://raw.githubusercontent.com/ging/escapp/master/doc/student_team_interface.png)
+![Team interface while playing](https://raw.githubusercontent.com/IGLUE-project/master/doc/student_team_interface.png)
 
 The actions that you can perform are the following:
 
@@ -13,7 +13,7 @@ The actions that you can perform are the following:
 * **Reviewing information**: You can review the hints you have obtained in the past as well as the puzzles you have solved by clicking the "info" icon on the top bar. To see the puzzle solution you need to hover your mouse over it.
 
 <p align="center">
-  <img width="660" src="https://raw.githubusercontent.com/ging/escapp/master/doc/play_info.png" alt="Information">
+  <img width="660" src="https://raw.githubusercontent.com/IGLUE-project/master/doc/play_info.png" alt="Information">
 </p>
  
 * **Support link**: If you are participating in the escape room remotely, your teacher might have provided a link to a video conference room through which you can ask for help in case you experience any technical difficulties. You can access it by clicking on the "person" icon on the top bar.
