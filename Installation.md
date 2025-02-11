@@ -24,7 +24,7 @@ sudo apt-get install postgresql postgresql-contrib
 ## Download and install Escapp
 * Clone this repository:
 ```shell
-git clone http://github.com/IGLUE-project
+git clone http://github.com/ging
 cd escapp
 ```
 
