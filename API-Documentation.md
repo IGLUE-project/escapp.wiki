@@ -2,5 +2,5 @@ Although you can use the team interface provided by the Escapp platform for stud
 
 For this purpose, Escapp provides two APIs:
 
-* **[REST API](https://github.com/ging/escapp/wiki/REST-API-Documentation):** This API enables authenticated players to solve puzzles from external software applications.
-* **[Websockets API](https://github.com/ging/escapp/wiki/Websockets-API-Documentation):** This API allows to connect web applications (compatible with the ws/wss protocol) to Escapp in real-time, allowing participants not only to solve puzzles from outside Escapp but also to synchronize their progress with their team mates and to receive notifications in real-time (messages from the teacher, changes in the leaderboard, new puzzles solved by their team members, new hints obtained by their team members, etc.) 
+* **[REST API](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation):** This API enables authenticated players to solve puzzles from external software applications.
+* **[Websockets API](https://github.com/IGLUE-project/escapp/wiki/Websockets-API-Documentation):** This API allows to connect web applications (compatible with the ws/wss protocol) to Escapp in real-time, allowing participants not only to solve puzzles from outside Escapp but also to synchronize their progress with their team mates and to receive notifications in real-time (messages from the teacher, changes in the leaderboard, new puzzles solved by their team members, new hints obtained by their team members, etc.) 
