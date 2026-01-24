@@ -60,13 +60,15 @@ sudo systemctl status postgresql
 Escapp requires an email delivery service. You may create a [SendGrid](https://sendgrid.com/) account. Alternatively, you may configure any other SMTP-compatible email service.
 
 # 4. Download and Install Escapp
+
 ## 4.1 Clone the Repository
+
 ```shell
 git clone https://github.com/IGLUE-project/escapp
 cd escapp
 ```
 
-4.2 Install Node.js Dependencies
+## 4.2 Install Node.js Dependencies
 ```shell
 npm install
 ```
