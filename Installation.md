@@ -22,7 +22,7 @@ sudo apt-get install postgresql postgresql-contrib
 * Create a [Sendgrid](https://sendgrid.com) account or set up another SMTP service.
 
 
-## Download and install Escapp (development)
+## Download and install Escapp
 * Clone this repository:
 ```shell
 git clone http://github.com/IGLUE-project/escapp
@@ -48,7 +48,7 @@ exit
 ```
 cp .env.example .env
 ```
-In the .env file you have to provide the necessary information to configure your Escapp instance. Here are the 
+In the .env file you have to provide the necessary information to configure your Escapp instance. 
 
 * Create database tables:
 ```shell
@@ -59,22 +59,7 @@ npm run migrate_local
 npm run default_reusable_puzzles
 ```
 
-* [ **Optional** ] Seed database (only in development):
-```shell
-npm run seed_local
-```
-
-* Run the server in development mode
-```
-npm run dev
-```
-
-* [ **Optional** ] Seed database (only in development):
-```shell
-npm run seed_local
-```
-
-## Deploy to production
+## Deploy Escapp (production)
 
 * Save SSL certificates in or change the corresponding paths in the .env file:
 ````
@@ -99,7 +84,9 @@ export NODE_ENV=production
 npm run start_production
 ```
 * [ **Optional** ] Create an admin user:
-
+```
+npm run create-admin -- --name "Admin" --surname "Admin" --email admin@example.org --password mysupersecretpassword0000
+```
 
 * [ **Optional** ] Install the npm package `pm2` and run the server with it:
 
@@ -118,4 +105,17 @@ npm run migrate_local
 npm run default_reusable_puzzles
 sudo pm2 stop 0
 sudo npm run start_production_pm2
+```
+
+
+## Development only
+If you are exploring Escapp locally, you can add sample users using the following command
+* [ **Optional** ] Seed database (only in development):
+```shell
+npm run seed_local
+```
+
+* Run the server in development mode:
+```
+npm run dev
 ```
