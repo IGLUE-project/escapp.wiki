@@ -48,7 +48,7 @@ exit
 ```
 cp .env.example .env
 ```
-In the .env file you have to provide the necessary information to configure your Escapp instance. More details about each variable here.
+In the .env file you have to provide the necessary information to configure your Escapp instance. More details about each variable [here](https://github.com/IGLUE-project/escapp/wiki/Environment-variables).
 
 * Create database tables:
 ```shell
