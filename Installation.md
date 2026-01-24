@@ -1,19 +1,19 @@
 ## Dependencies
 
 * Install [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-```
+```shell
 sudo apt install git-all
 ```
 
 * Install [node](https://nodejs.org/es/) (24.x.x) with npm.
-```
+```shell
 curl -sL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt update
 sudo apt -y install nodejs
 ````
 
 * Install [postgres](https://postgresql.org)  
-```
+```shell
 sudo apt-get update
 sudo apt-get install postgresql postgresql-contrib
 ````
@@ -35,7 +35,7 @@ npm install
 ```
 
 * Create user and database:
-````
+```shell
 sudo -i -u postgres
 psql
 create database escapp_prod;
@@ -43,9 +43,9 @@ create user loguser with encrypted password 'xxxxxx';
 grant all privileges on database escapp_prod to loguser;
 \q
 exit
-````
-* Configure environment variables in `.env` file. You can start by copying `.env.example` into `.env`
 ```
+* Configure environment variables in `.env` file. You can start by copying `.env.example` into `.env`
+```shell
 cp .env.example .env
 ```
 In the .env file you have to provide the necessary information to configure your Escapp instance. More details about each variable [here](https://github.com/IGLUE-project/escapp/wiki/Environment-variables).
@@ -84,7 +84,8 @@ export NODE_ENV=production
 npm run start_production
 ```
 * [ **Optional** ] Create an admin user:
-```
+
+```shell
 npm run create-admin -- --name "Admin" --surname "Admin" --email admin@example.org --password mysupersecretpassword0000
 ```
 
@@ -97,7 +98,7 @@ sudo npm run start_production_pm2
 
 * [ **Optional** ]  Update escapp to the latest version and redeploy
 
-```
+```shell
 cd escapp
 git pull origin master
 npm install
@@ -112,11 +113,12 @@ sudo npm run start_production_pm2
 
 If you are exploring Escapp locally, you can add sample users using the following command
 * [ **Optional** ] Seed database (only in development):
+
 ```shell
 npm run seed_local
 ```
 
 * Run the server in development mode:
-```
+```shell
 npm run dev
 ```
