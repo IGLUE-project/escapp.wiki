@@ -48,7 +48,7 @@ exit
 ```
 cp .env.example .env
 ```
-In the .env file you have to provide the necessary information to configure your Escapp instance. 
+In the .env file you have to provide the necessary information to configure your Escapp instance. More details about each variable here.
 
 * Create database tables:
 ```shell
@@ -95,7 +95,7 @@ sudo npm install -g pm2
 sudo npm run start_production_pm2
 ```
 
-## Update escapp to the latest version
+* [ **Optional** ]  Update escapp to the latest version and redeploy
 
 ```
 cd escapp
@@ -109,6 +109,7 @@ sudo npm run start_production_pm2
 
 
 ## Development only
+
 If you are exploring Escapp locally, you can add sample users using the following command
 * [ **Optional** ] Seed database (only in development):
 ```shell
