@@ -5,23 +5,24 @@
 sudo apt install git-all
 ```
 
-* Install [node](https://nodejs.org/es/) (10.x.x) with npm.
+* Install [node](https://nodejs.org/es/) (24.x.x) with npm.
 ```
-curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt update
 sudo apt -y install nodejs
 ````
 
-* Install [postgres](https://postgresql.org) or any other supported DB (MySQL, MariaDB, SQLite and Microsoft SQL Server).
+* Install [postgres](https://postgresql.org)  
 ```
 sudo apt-get update
 sudo apt-get install postgresql postgresql-contrib
 ````
-## External services
-* Create a [Sendgrid](https://sendgrid.com) account.
-* Create a [Cloudinary account](https://cloudinary.com) account.
 
-## Download and install Escapp
+## External services
+* Create a [Sendgrid](https://sendgrid.com) account or set up another SMTP service.
+
+
+## Download and install Escapp (development)
 * Clone this repository:
 ```shell
 git clone http://github.com/IGLUE-project/escapp
@@ -43,21 +44,19 @@ grant all privileges on database escapp_prod to loguser;
 \q
 exit
 ````
-* Configure environment variables in `.env` file:
-```shell
-DATABASE_URL=postgres://loguser:xxxxxx@localhost/escapp_prod
-CLOUDINARY_URL=...
-SENDGRID_API_KEY=...
-APP_NAME=myserverurl.com
-PORT=80
-HTTPS_PRIVATE_KEY=/etc/ssl/private/key.pem
-HTTPS_CERTIFICATE=/etc/ssl/certs/cert.pem
-HTTPS_CA_CERT=/etc/ssl/certs/DigiCertCA.pem
+* Configure environment variables in `.env` file. You can start by copying `.env.example` into `.env`
 ```
+cp .env.example .env
+```
+In the .env file you have to provide the necessary information to configure your Escapp instance. Here are the 
 
 * Create database tables:
 ```shell
 npm run migrate_local
+```
+* Add the reusable puzzles
+```shell
+npm run default_reusable_puzzles
 ```
 
 * [ **Optional** ] Seed database (only in development):
@@ -70,6 +69,11 @@ npm run seed_local
 npm run dev
 ```
 
+* [ **Optional** ] Seed database (only in development):
+```shell
+npm run seed_local
+```
+
 ## Deploy to production
 
 * Save SSL certificates in or change the corresponding paths in the .env file:
@@ -78,7 +82,12 @@ npm run dev
 /etc/ssl/certs/cert.pem
 /etc/ssl/certs/DigiCertCA.pem
 ````
-
+* Upload the Privacy policy, Terms of Use, and Cookie policy of your Escapp instance in each language. They can be in pdf or html format.
+````
+public/cookies/cookies_en.html public/cookies/cookies_en.pdf 
+public/terms/terms_en.html public/terms/terms_en.pdf 
+public/privacy/privacy_en.html public/privacy/privacy_en.pdf
+````
 * Set the `NODE_ENV` environment variable to production:
 ```shell
 export NODE_ENV=production
@@ -89,8 +98,10 @@ export NODE_ENV=production
 ```shell
 npm run start_production
 ```
+* [ **Optional** ] Create an admin user:
 
-* [ **Optional** ] Install `pm2` and run the server with it:
+
+* [ **Optional** ] Install the npm package `pm2` and run the server with it:
 
 ```shell
 sudo npm install -g pm2
@@ -104,6 +115,7 @@ cd escapp
 git pull origin master
 npm install
 npm run migrate_local
+npm run default_reusable_puzzles
 sudo pm2 stop 0
 sudo npm run start_production_pm2
 ```
