@@ -1,103 +1,181 @@
-## Dependencies
+# Escapp Installation and Deployment Guide
 
-* Install [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+This guide walks you through the system requirements, dependencies, installation, configuration, and deployment of **Escapp**, both for production and local development environments.
+
+---
+
+## 1. System Requirements
+
+Before starting, make sure your system meets the following minimum requirements:
+
+- **Operating system**: Linux (Ubuntu 20.04 or newer recommended)
+- **CPU**: 2 cores or more
+- **Memory**: At least 4 GB RAM
+- **Disk space**: Minimum 10 GB free
+- **Network**: Outbound internet access (for npm, external services, etc.)
+- **Permissions**: Ability to install system packages and manage services (sudo access)
+
+---
+
+## 2. Dependencies
+
+### 2.1 Git
+
+[git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) is required to clone the Escapp repository.
+
 ```shell
+sudo apt update
 sudo apt install git-all
-```
 
-* Install [node](https://nodejs.org/es/) (24.x.x) with npm.
+###  2.2 Node.js and npm
+
+Escapp requires [node](https://nodejs.org/es/) 24.x.x (npm is included).
 ```shell
 curl -sL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt update
 sudo apt -y install nodejs
-````
+```
 
-* Install [postgres](https://postgresql.org)  
+Verify the installation:
 ```shell
-sudo apt-get update
-sudo apt-get install postgresql postgresql-contrib
-````
+node -v
+npm -v
+```
 
-## External services
-* Create a [Sendgrid](https://sendgrid.com) account or set up another SMTP service.
+## 2.3 PostgreSQL
 
-
-## Download and install Escapp
-* Clone this repository:
+Escapp uses [PostgreSQL](https://postgresql.org) as its database backend.
 ```shell
-git clone http://github.com/IGLUE-project/escapp
+sudo apt update
+sudo apt install postgresql postgresql-contrib
+```
+
+Ensure the PostgreSQL service is running:
+```shell
+sudo systemctl status postgresql
+```
+
+# 3. External Services
+
+Escapp requires an email delivery service. You may create a [SendGrid](https://sendgrid.com/) account. Alternatively, you may configure any other SMTP-compatible email service.
+
+# 4. Download and Install Escapp
+## 4.1 Clone the Repository
+```shell
+git clone https://github.com/IGLUE-project/escapp
 cd escapp
 ```
 
-* Install code dependencies:
+4.2 Install Node.js Dependencies
 ```shell
 npm install
 ```
+5. Database Setup
+5.1 Create Database and User
 
-* Create user and database:
+Log in as the PostgreSQL superuser:
 ```shell
 sudo -i -u postgres
 psql
-create database escapp_prod;
-create user loguser with encrypted password 'xxxxxx';
-grant all privileges on database escapp_prod to loguser;
+```
+
+Create the database and user:
+```sql
+CREATE DATABASE escapp_prod;
+CREATE USER loguser WITH ENCRYPTED PASSWORD 'xxxxxx';
+GRANT ALL PRIVILEGES ON DATABASE escapp_prod TO loguser;
+```
+
+Exit PostgreSQL:
+```sql
 \q
+```
+
+Then exit the postgres user:
+```shell
 exit
 ```
-* Configure environment variables in `.env` file. You can start by copying `.env.example` into `.env`
+
+## 5.2 Environment Configuration
+
+Copy the example environment file:
 ```shell
 cp .env.example .env
 ```
-In the .env file you have to provide the necessary information to configure your Escapp instance. More details about each variable [here](https://github.com/IGLUE-project/escapp/wiki/Environment-variables).
 
-* Create database tables:
+Edit the .env file and provide the required configuration values (database credentials, SMTP details, URLs, secrets, etc.).
+
+Detailed explanations of each variable are available [here](https://github.com/IGLUE-project/escapp/wiki/Environment-variables).
+
+## 5.3 Initialize the Database
+
+Create the database tables:
 ```shell
 npm run migrate_local
 ```
-* Add the reusable puzzles
+
+Add the default reusable puzzles:
 ```shell
 npm run default_reusable_puzzles
 ```
 
-## Deploy Escapp (production)
+# 6. Production Deployment
+## 6.1 SSL Certificates
 
-* Save SSL certificates in or change the corresponding paths in the .env file:
-````
+Ensure your SSL certificates are available on the server, or update the paths in the .env file accordingly.
+
+Example paths:
+```
 /etc/ssl/private/key.pem
 /etc/ssl/certs/cert.pem
 /etc/ssl/certs/DigiCertCA.pem
-````
-* Upload the Privacy policy, Terms of Use, and Cookie policy of your Escapp instance in each language. They can be in pdf or html format.
-````
-public/cookies/cookies_en.html public/cookies/cookies_en.pdf 
-public/terms/terms_en.html public/terms/terms_en.pdf 
-public/privacy/privacy_en.html public/privacy/privacy_en.pdf
-````
-* Set the `NODE_ENV` environment variable to production:
+```
+
+## 6.2 Legal Documents
+
+Upload the Privacy Policy, Terms of Use, and Cookie Policy ***for each supported language***.
+Files may be provided in HTML or PDF format.
+
+Example structure:
+```
+public/cookies/cookies_en.pdf
+public/terms/terms_en.pdf
+public/privacy/privacy_en.pdf
+```
+
+## 6.3 Set Production Environment
 ```shell
 export NODE_ENV=production
 ```
 
-* Run the server:
-
+## 6.4 Start the Server
 ```shell
 npm run start_production
 ```
-* [ **Optional** ] Create an admin user:
 
+## 6.5 (Optional) Create an Admin User
 ```shell
-npm run create-admin -- --name "Admin" --surname "Admin" --email admin@example.org --password mysupersecretpassword0000
+npm run create-admin -- \
+  --name "Admin" \
+  --surname "Admin" \
+  --email admin@example.org \
+  --password mysupersecretpassword0000
 ```
 
-* [ **Optional** ] Install the npm package `pm2` and run the server with it:
+## 6.6 (Optional) Run with PM2
 
+Install PM2 globally:
 ```shell
 sudo npm install -g pm2
-sudo npm run start_production_pm2
 ```
 
-* [ **Optional** ]  Update escapp to the latest version and redeploy
+Start Escapp using PM2:
+```shell
+sudo npm run start_production_pm2
+```
+## 6.7 (Optional) Update Escapp
 
+To update Escapp to the latest version and redeploy:
 ```shell
 cd escapp
 git pull origin master
@@ -105,20 +183,23 @@ npm install
 npm run migrate_local
 npm run default_reusable_puzzles
 sudo pm2 stop 0
-sudo npm run start_production_pm2
+sudo npm run start_production_pm2 
 ```
 
+# 7. Development Mode
 
-## Development only
+The following steps are intended only for local development.
 
-If you are exploring Escapp locally, you can add sample users using the following command
-* [ **Optional** ] Seed database (only in development):
+7.1 (Optional) Seed the Database
 
+Populate the database with sample users and data:
 ```shell
 npm run seed_local
 ```
 
-* Run the server in development mode:
+7.2 Run the Development Server
 ```shell
 npm run dev
 ```
+
+The application will start in development mode with hot reloading enabled.
