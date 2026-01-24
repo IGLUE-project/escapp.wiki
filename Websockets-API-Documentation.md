@@ -1,351 +1,510 @@
+# WebSockets API Documentation
 
-The Websockets API allows to connect web applications (compatible with the ws/wss protocol) to Escapp in real-time, allowing participants not only to solve puzzles from outside Escapp but also to synchronize their progress with their team mates and to receive notifications in real-time (messages from the teacher, changes in the leaderboard, new puzzles solved by their team members, new hints obtained by their team members, etc.)
- Add a custom footer
+The WebSockets API allows web applications (compatible with the ws/wss protocol) to connect to Escapp in real-time, enabling participants not only to solve puzzles from outside Escapp but also to synchronize their progress with their teammates and to receive notifications in real-time (messages from the teacher, changes in the leaderboard, new puzzles solved by their team members, new hints obtained by their team members, etc.)
+
+---
 
 ## Connection
 
-In order to connect to the WebSockets API you need the `socket.io` library. You can add it by inserting this line in your HTML.
-
+In order to connect to the WebSockets API you need the `socket.io` library. You can add it by inserting this line in your HTML:
 
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.3.0/socket.io.slim.js"></script>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
 ```
 
-Then, you need to establish the connection:
+Then, establish the connection:
 
 ```javascript
-
-var socket = io(SERVER_URL, {query: {
-    "escapeRoom": ESCAPE_ROOM_ID,
-    "email": STUDENT_EMAIL,
-    "token": STUDENT_TOKEN,
-    // Optional (if you don't have the token)
-    "password": STUDENT_PASSWORD
- }});
-
+var socket = io(SERVER_URL, {
+    query: {
+        "escapeRoom": ESCAPE_ROOM_ID,
+        "email": STUDENT_EMAIL,
+        "token": STUDENT_TOKEN,
+        // Optional (if you don't have the token)
+        "password": STUDENT_PASSWORD
+    }
+});
 ```
-The ``SERVER_URL``should be using the `ws://` protocol in development and the `wss://` protocol in production.
 
+The `SERVER_URL` should use the `wss://` protocol in production (e.g., `wss://escapp.example.com`).
+
+### Connection Parameters
+
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `escapeRoom` | Yes | ID of the escape room to connect to |
+| `email` | Yes | User's email address |
+| `token` | Yes* | User's API token |
+| `password` | Yes* | User's password (alternative to token) |
+| `turn` | No | Turn ID (for teachers monitoring a specific turn) |
+| `waiting` | No | Set to `true` to connect to waiting room mode |
+
+*Either `token` or `password` is required.
 
 ---
-**NOTE**
 
-In order to establish a connection to the Websockets API for an escape room participant, no HTTP sessions with any other user should be open in Escapp in the same browser. Take into account that the API is only for participants, so you need to provide student credentials in order to make use (even in testing mode) of the API.
+> **NOTE**
+>
+> In order to establish a connection to the WebSockets API for an escape room participant, no HTTP sessions with any other user should be open in Escapp in the same browser. The API is designed for participants, so you need to provide student credentials to use it (even in testing mode).
 
 ---
 
-## Outgoing messages
+## Outgoing Messages
 
-Messages sent from the client to the server through the Websockets API.
+Messages sent from the client to the server through the WebSockets API.
 
-In order to send these messages you can use the `emit` function exposed by the socket object:
+Use the `emit` function exposed by the socket object:
 
 ```javascript
 socket.emit("MESSAGE_NAME", payload);
 ```
-You just need to provide the message name and the payload (an object with specific keys and values depending on the message).
 
-#### Solve a puzzle
+### SOLVE_PUZZLE
 
-Submits an answer to a puzzle on behalf of the whole team
+Submits an answer to a puzzle on behalf of the whole team. If correct, the puzzle is marked as solved.
 
-*Message type*: `SOLVE_PUZZLE`
-
-*Payload*:
-
-|Key|Description|
-|---|---|
-|puzzleOrder|Order that the puzzle occupies in the escaper room puzzle list|
-|sol|Answer to the puzzle provided by the player|
-
-#### Request a hint
-
-Requests a hint on behalf of the whole team
-
-*Message type*: `REQUEST_HINT`
-
-*Payload*:
-
-|Key|Description|
-|---|---|
-|status|Whether they should obtain a hint or not. If yes, the value is `completed`, if not the value should be `failed`|
-|score|The score obtained in the hint quiz (100 if there is no quiz)|
-|category|The hint category (if any)|
-
-
-#### Start playing
-
-Starts playing the escape room on behalf of the whole team. If attendance is taken individually, only the players that log in to the escape room (via API or through the platform) will be considered present
-
-*Message type*: `START_PLAYING`
-
-*Payload*: None
-
-
-## Incoming messages
-
-
-Messages sent from the server to the client through the Websockets API.
-In order to receive these messages you can use the `on` function exposed by the socket object and specify which message you want to listen to:
+| Key | Type | Description |
+|-----|------|-------------|
+| `puzzleOrder` | Number | Order of the puzzle in the escape room (1-based) |
+| `sol` | String | Answer to the puzzle provided by the player |
 
 ```javascript
-socket.on("MESSAGE_NAME", (payload)=>{
-	append(payload);
+socket.emit("SOLVE_PUZZLE", {
+    puzzleOrder: 1,
+    sol: "answer123"
 });
 ```
 
+### CHECK_PUZZLE
 
-### Automatic messages 
+Checks if an answer is correct **without marking the puzzle as solved**. Useful for validation before final submission.
 
-Messages generated by the `socket.io` library
+| Key | Type | Description |
+|-----|------|-------------|
+| `puzzleOrder` | Number | Order of the puzzle in the escape room (1-based) |
+| `sol` | String | Answer to check |
 
-#### Connected
+```javascript
+socket.emit("CHECK_PUZZLE", {
+    puzzleOrder: 1,
+    sol: "answer123"
+});
+```
 
-The connection to the socket server was established correctly
+### REQUEST_HINT
 
-*Message type*: `connect`
+Requests a hint on behalf of the whole team.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `status` | String | `"completed"` to obtain a hint, `"failed"` otherwise |
+| `score` | Number | Score obtained in the hint quiz (100 if there is no quiz) |
+| `category` | String | The hint category (if any) |
+| `ai` | Boolean | Whether this is an AI-assisted hint request |
+
+```javascript
+socket.emit("REQUEST_HINT", {
+    status: "completed",
+    score: 100,
+    category: "general",
+    ai: false
+});
+```
+
+### START_PLAYING
+
+Starts playing the escape room on behalf of the whole team. If attendance is taken individually, only players who log in (via API or platform) will be marked as present.
 
 *Payload*: None
 
-#### Disconnected
+```javascript
+socket.emit("START_PLAYING");
+```
 
-The connection to the socket server was finished
+---
 
-*Message type*: `disconnect`
+## Incoming Messages
+
+Messages sent from the server to the client through the WebSockets API.
+
+Use the `on` function to listen for messages:
+
+```javascript
+socket.on("MESSAGE_NAME", (payload) => {
+    console.log(payload);
+});
+```
+
+---
+
+### Automatic Messages
+
+Messages generated by the `socket.io` library.
+
+#### connect
+
+The connection to the socket server was established correctly.
 
 *Payload*: None
 
-#### Error
+#### disconnect
 
-An error took place on the server side
-
-*Message type*: `error`
-
-*Payload*: Error message
-	 
-
-
-#### Connection Error
-
-There was an error connecting to the server
-
-*Message type*: `connect_error`
-
-*Payload*: 
-	 
-
-### Generic messages 
-
-#### Custom message from the teacher
-
-Custom notification sent by the teacher. It can be sent to the team, to the shift participants, or to the whole escape room participants
-
-*Message type*: `MESSAGE`
-
-*Payload*: 
-	 
-|Key|Description|
-|---|---|
-|msg|Custom message|
- 
-
-### Individual messages 
-
-Messages sent to individual participants
-
-#### Initial information
-
-*Message type*: `INITIAL_INFO`
-
-*Payload*: 
-	 
-|Key|Description|
-|---|---|
-|code|Response code. `OK` if everything goes fine. `NOK` if something fails|
-|authentication|Authentication code. Check the [REST API docs](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation#response) for more info|
-|token|User token|
-|participation|Participation code. Check the [REST API docs](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation#response) for more info|
-|msg|Message indicating whether there was an error|
-|erState|Escape room state object including the number of puzzles solved, the leaderboard, the progress, etc.|
-|connectedMembers|Number of team members currently connected to the Websocket API|
-
-
-### Team messages 
-
-Messages that are specific to a single team
-
-#### Team member joined 
-
-A new team member joined the escape room
-
-*Message type*: `JOIN`
-
-*Payload*:
-|Key|Description|
-|--- |--- |
-|username|E-mail of the member that joined the room|
-|connectedMembers|Number of currently connected members (including the new one)|
-
-#### Team member left 
-
-A team member left the escape room
-
-*Message type*: `LEAVE`
-
-*Payload*:
-|Key|Description|
-|--- |--- |
-|username|E-mail of the member that left the room|
-|connectedMembers|Number of currently connected members (after departure)|
-
-#### Start the escape room
-
-Response to the `START_PLAYING` message (whether sent via the Websocket API, the REST API, or by manually clicking the Start button on the Escapp web platform). It is received any time a team attempts to start playing the escape room (whether authorized or not)
-
-*Message type*: `TEAM_STARTED`
-
-*Payload*:
-|Key|Description|
-|--- |--- |
-|code|Response code. `OK` if everything goes fine. `NOK` if something fails|
-|authentication|Authentication code. Check the [REST API docs](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation#response) for more info|
-|participation|Participation code. Check the [REST API docs](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation#response) for more info|
-|msg|Message indicating whether there was an error|
-|erState|Escape room state object including the number of puzzles solved, the leaderboard, the progress, etc.|
-
-
-#### Team received a hint
-
-Response to a hint request by any team member
-
-*Message type*: `HINT_RESPONSE`
-
-*Payload*:
-|Key|Description|
-|--- |--- |
-|code|Response code. `OK` if everything goes fine. `NOK` if something fails|
-|authentication|Authentication code. Check the [REST API docs](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation#response) for more info|
-|participation|Participation code. Check the [REST API docs](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation#response) for more info|
-|hintOrder|Number of hint received|
-|puzzleOrder|Number of puzzle to which the hint received belongs|
-|category|Category to which the hint belongs|
-|msg|Hint content|
-
-
-#### Team solved a puzzle 
-
-Response to a puzzle answer submission by any team member
-
-
-*Message type*: `PUZZLE_RESPONSE`
-
-*Payload*:
-|Key|Description|
-|--- |--- |
-|code|Response code. `OK` if everything goes fine. `NOK` if something fails|
-|authentication|Authentication code. Check the [REST API docs](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation#response) for more info|
-|participation|Participation code. Check the [REST API docs](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation#response) for more info|
-|correctAnswer|`true` if the submitted answer was correct, `false` otherwise|
-|puzzleOrder|Order that the puzzle occupies in the escaper room puzzle list|
-|msg|Message explaining the result obtained|
-|erState|Escape room state object including the number of puzzles solved, the leaderboard, the progress, etc.|
-|content|Team interface content necessary to solve the next puzzle|
-
-
-
-### Shift messages 
-
-Messages that all the participants of a shift receive.
-
-#### Team joined the escape room 
-
-A new team has joined the current shift of the escape room
-
-*Message type*: `JOIN_TEAM`
-
-*Payload*:
-
-|Key|Description|
-|--- |--- |
-|teamId | Id of the team that just joined|
-|ranking |Leaderboard content |
-
-
-#### Team left the escape room
-
-A team has left the current shift of the escape room
-
-*Message type*: `LEAVE_TEAM`
-
-*Payload*:
-
-|Key|Description|
-|--- |--- |
-|teamId | Id of the team that just left|
-|ranking |Leaderboard content |
-
-
-
-#### Participant joined the escape room
-
-A new participant of another team has joined the current shift of the escape room
-
-*Message type*: `JOIN_PARTICIPANT`
-
-*Payload*:
-
-|Key|Description|
-|--- |--- |
-|username | E-mail of the participant that just joined|
-|teamId | Id of the team to which the new participant belongs|
-|ranking |Leaderboard content |
-
-
-#### Participant left the escape room
-
-A participant of another team has left the current shift of the escape room
-
-*Message type*: `LEAVE_PARTICIPANT`
-
-*Payload*:
-
-|Key|Description|
-|--- |--- |
-|username | E-mail of the participant that just left|
-|teamId | Id of the team to which the participant belongs|
-|ranking |Leaderboard content |
-
-
-#### Shift starts
-
-The teacher has initiated the shift
-
-*Message type*: `START`
+The connection to the socket server was terminated.
 
 *Payload*: None
 
+#### error
 
-#### Shift stops
+An error occurred on the server side.
 
-The teacher has stopped the shift
+*Payload*: Error message (String)
 
-*Message type*: `STOP`
+#### connect_error
 
-*Payload*: None
+There was an error connecting to the server.
 
+*Payload*: Error object
 
-#### Leapfrogging
+---
 
-There has been a change in the leaderboard 
+### Individual Messages
 
-*Message type*: `TEAM_PROGRESS`
+Messages sent to individual participants upon connection.
 
-*Payload*: None
+#### INITIAL_INFO
 
-|Key|Description|
-|--- |--- |
-|teamId | Id of the team that has moved positions|
-|puzzleOrder|Number of puzzle solved by them that has triggered this change|
-|ranking |Leaderboard content |
+Received immediately after connection with authentication status and initial escape room state.
 
+| Key | Type | Description |
+|-----|------|-------------|
+| `code` | String | `"OK"` if successful, `"NOK"` if failed |
+| `authentication` | Boolean | Whether authentication was successful |
+| `token` | String | User token for API calls |
+| `participation` | String | Participation status (see table below) |
+| `msg` | String | Human-readable status message |
+| `erState` | Object | Current escape room state (see erState section) |
+| `connectedMembers` | Array | List of team members currently connected |
 
+**Participation values:**
+
+| Value | Description |
+|-------|-------------|
+| `PARTICIPANT` | Active participant, shift is active |
+| `TOO_LATE` | Participant but shift is finished or time ran out |
+| `NOT_ACTIVE` | Participant but shift has not started yet |
+| `NOT_STARTED` | Participant but has not clicked start |
+| `NOT_A_PARTICIPANT` | Not a participant of this escape room |
+| `AUTHOR` | Author of this escape room |
+
+---
+
+### Team Messages
+
+Messages broadcast to all members of a team.
+
+#### JOIN
+
+A new team member joined the escape room.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `username` | String | Email of the member who joined |
+| `connectedMembers` | Array | Currently connected members (including the new one) |
+
+#### LEAVE
+
+A team member left the escape room.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `username` | String | Email of the member who left |
+| `connectedMembers` | Array | Currently connected members (after departure) |
+
+#### TEAM_STARTED
+
+Response to a `START_PLAYING` request (whether sent via WebSocket API, REST API, or by clicking the Start button on the platform).
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `code` | String | `"OK"` if successful, `"NOK"` if failed |
+| `authentication` | Boolean | Whether authentication is valid |
+| `participation` | String | Participation status |
+| `msg` | String | Status message |
+| `erState` | Object | Current escape room state |
+
+#### PUZZLE_RESPONSE
+
+Response to a puzzle submission (`SOLVE_PUZZLE`) by any team member.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `code` | String | `"OK"` if correct, `"NOK"` if incorrect |
+| `correctAnswer` | Boolean | `true` if the answer was correct |
+| `solution` | String | The submitted solution |
+| `puzzleOrder` | Number | Order of the puzzle |
+| `participation` | String | Participation status |
+| `authentication` | Boolean | Whether authentication is valid |
+| `erState` | Object | Updated escape room state |
+| `msg` | String | Result message |
+| `participantMessage` | String | Participation status message |
+| `content` | String | Team interface content for the next puzzle (if solved) |
+
+#### PUZZLE_CHECKED
+
+Response to a puzzle check (`CHECK_PUZZLE`) by any team member. Same structure as `PUZZLE_RESPONSE` but the puzzle is NOT marked as solved.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `code` | String | `"OK"` if correct, `"NOK"` if incorrect |
+| `correctAnswer` | Boolean | `true` if the answer was correct |
+| `solution` | String | The submitted solution |
+| `puzzleOrder` | Number | Order of the puzzle |
+| `participation` | String | Participation status |
+| `authentication` | Boolean | Whether authentication is valid |
+| `erState` | Object | Current escape room state |
+| `msg` | String | Result message |
+| `participantMessage` | String | Participation status message |
+
+#### HINT_RESPONSE
+
+Response to a hint request by any team member.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `code` | String | `"OK"` if hint granted, `"NOK"` if denied |
+| `authentication` | Boolean | Whether authentication is valid |
+| `participation` | String | Participation status |
+| `hintOrder` | Number | Order of the hint received |
+| `puzzleOrder` | Number | Order of the puzzle the hint belongs to |
+| `category` | String | Hint category |
+| `msg` | String | Hint content |
+
+---
+
+### Shift Messages
+
+Messages broadcast to all participants in a shift.
+
+#### JOIN_TEAM
+
+A new team has joined the current shift.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `teamId` | Number | ID of the team that joined |
+| `ranking` | Array | Updated leaderboard |
+
+#### LEAVE_TEAM
+
+A team has left the current shift.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `teamId` | Number | ID of the team that left |
+| `ranking` | Array | Updated leaderboard |
+
+#### JOIN_PARTICIPANT
+
+A participant from another team has joined the shift.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `username` | String | Email of the participant who joined |
+| `teamId` | Number | ID of the team they belong to |
+| `ranking` | Array | Updated leaderboard |
+
+#### LEAVE_PARTICIPANT
+
+A participant from another team has left the shift.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `username` | String | Email of the participant who left |
+| `teamId` | Number | ID of the team they belong to |
+| `ranking` | Array | Updated leaderboard |
+
+#### START
+
+The teacher has started the shift.
+
+*Payload*: None (empty object)
+
+#### STOP
+
+The teacher has stopped the shift.
+
+*Payload*: None (empty object)
+
+#### TEAM_PROGRESS
+
+There has been a change in the leaderboard (a team solved a puzzle).
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `teamId` | Number | ID of the team that made progress |
+| `puzzleOrder` | Number | Order of the puzzle they solved |
+| `ranking` | Array | Updated leaderboard |
+
+---
+
+### Generic Messages
+
+#### MESSAGE
+
+Custom notification sent by the teacher. Can be sent to a team, shift participants, or all escape room participants.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `msg` | String | Custom message content |
+
+---
+
+## erState Object
+
+The `erState` object contains the current state of the escape room for the team:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `puzzlesSolved` | Array | Puzzles completed by the team |
+| `hintsAllowed` | Boolean | Whether the team can request more hints |
+| `progress` | Number | Percentage of puzzles solved (0-100) |
+| `score` | Number | Total score according to grading rubric |
+| `ranking` | Array | Current leaderboard |
+| `teamId` | Number | ID of the team |
+
+#### Sample erState
+
+```javascript
+{
+    "erState": {
+        "puzzlesSolved": [
+            {
+                "order": 1,
+                "name": "The Secret Code",
+                "msg": "Well done! You cracked the first code.",
+                "solution": "ALPHA123"
+            },
+            {
+                "order": 2,
+                "name": "Hidden Message",
+                "msg": "Excellent! You found the hidden message.",
+                "solution": "ESCAPE"
+            }
+        ],
+        "hintsAllowed": true,
+        "progress": 40,
+        "score": 75,
+        "ranking": [
+            {
+                "teamName": "Team Alpha",
+                "puzzlesSolved": 3,
+                "hintsUsed": 1,
+                "time": 1200
+            },
+            {
+                "teamName": "Team Beta",
+                "puzzlesSolved": 2,
+                "hintsUsed": 2,
+                "time": 1500
+            }
+        ],
+        "teamId": 42
+    }
+}
+```
+
+---
+
+## Complete Example
+
+```javascript
+// Connect to the WebSocket server
+const socket = io("wss://escapp.example.com", {
+    query: {
+        escapeRoom: 1,
+        email: "student@school.edu",
+        token: "user-token-here"
+    }
+});
+
+// Handle connection
+socket.on("connect", () => {
+    console.log("Connected to Escapp!");
+});
+
+// Receive initial information
+socket.on("INITIAL_INFO", (data) => {
+    console.log("Authentication:", data.authentication);
+    console.log("Participation:", data.participation);
+    console.log("State:", data.erState);
+});
+
+// Listen for puzzle responses
+socket.on("PUZZLE_RESPONSE", (data) => {
+    if (data.correctAnswer) {
+        console.log("Correct! Moving to next puzzle.");
+        console.log("New content:", data.content);
+    } else {
+        console.log("Wrong answer, try again.");
+    }
+});
+
+// Listen for hint responses
+socket.on("HINT_RESPONSE", (data) => {
+    if (data.code === "OK") {
+        console.log("Hint:", data.msg);
+    } else {
+        console.log("No more hints available.");
+    }
+});
+
+// Listen for team progress updates
+socket.on("TEAM_PROGRESS", (data) => {
+    console.log("Leaderboard updated:", data.ranking);
+});
+
+// Listen for teammate actions
+socket.on("JOIN", (data) => {
+    console.log(data.username, "joined the team!");
+});
+
+socket.on("LEAVE", (data) => {
+    console.log(data.username, "left the team.");
+});
+
+// Start playing
+socket.emit("START_PLAYING");
+
+// Submit a puzzle answer
+socket.emit("SOLVE_PUZZLE", {
+    puzzleOrder: 1,
+    sol: "my-answer"
+});
+
+// Check an answer without submitting
+socket.emit("CHECK_PUZZLE", {
+    puzzleOrder: 1,
+    sol: "test-answer"
+});
+
+// Request a hint
+socket.emit("REQUEST_HINT", {
+    status: "completed",
+    score: 100,
+    category: "general",
+    ai: false
+});
+
+// Handle disconnection
+socket.on("disconnect", () => {
+    console.log("Disconnected from Escapp.");
+});
+```
+
+---
+
+## Language Support
+
+The server will attempt to use the language specified in the `Accept-Language` header of the WebSocket handshake. If not specified or not available, it defaults to English (`en`).
+
+Supported languages depend on the Escapp instance configuration (typically: `en`, `es`, `sr`).
