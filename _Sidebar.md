@@ -2,4 +2,3 @@
 - [API documentation](https://github.com/IGLUE-project/escapp/wiki/API-Documentation)
     - [REST API](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation)
     - [Websockets API](https://github.com/IGLUE-project/escapp/wiki/Websockets-API-Documentation)
-- [Escapp documentation](https://github.com/IGLUE-project/escapp/wiki/Escapp-Documentation)
