@@ -26,10 +26,12 @@ Before starting, make sure your system meets the following minimum requirements:
 ```shell
 sudo apt update
 sudo apt install git-all
+```
 
 ###  2.2 Node.js and npm
 
 Escapp requires [node](https://nodejs.org/es/) 24.x.x (npm is included).
+
 ```shell
 curl -sL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt update
