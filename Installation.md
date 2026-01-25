@@ -74,6 +74,7 @@ cd escapp
 ```shell
 npm install
 ```
+
 5. Database Setup
 5.1 Create Database and User
 
