@@ -63,7 +63,7 @@ Escapp requires an email delivery service. You may create a [SendGrid](https://s
 
 # 4. Download and Install Escapp
 
-## 4.1 Clone the Repository
+## 4.1 Clone the Repository
 
 ```shell
 git clone https://github.com/IGLUE-project/escapp
