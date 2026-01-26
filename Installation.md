@@ -75,8 +75,8 @@ cd escapp
 npm install
 ```
 
-5. Database Setup
-5.1 Create Database and User
+# 5. Database Setup
+## 5.1 Create Database and User
 
 Log in as the PostgreSQL superuser:
 ```shell
