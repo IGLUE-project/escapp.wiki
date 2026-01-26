@@ -2,9 +2,18 @@
 
 This guide walks you through the system requirements, dependencies, installation, configuration, and deployment of **Escapp**, both for production and local development environments.
 
+1. <a href="#requirements">System Requirements</a>
+2. <a href="#dependencies">Dependencies</a>
+3. <a href="#eservices">External Services</a>
+4. <a href="#install">Download and Install Escapp</a>
+5. <a href="#database">Database and Environment Setup</a>
+6. <a href="#production">Production Deployment</a>
+7. <a href="#update">How to update Escapp to the latest version in a production instance</a>
+8. <a href="#development">Development Mode</a>
+
 ---
 
-## 1. System Requirements
+## 1. <a name="requirements">System Requirements</a>
 
 Before starting, make sure your system meets the following minimum requirements:
 
@@ -17,7 +26,7 @@ Before starting, make sure your system meets the following minimum requirements:
 
 ---
 
-## 2. Dependencies
+## 2. <a name="dependencies">Dependencies</a>
 
 ### 2.1 Git
 
@@ -57,11 +66,11 @@ Ensure the PostgreSQL service is running:
 sudo systemctl status postgresql
 ```
 
-# 3. External Services
+# 3. <a name="eservices">External Services</a>
 
 Escapp requires an email delivery service. You may create a [SendGrid](https://sendgrid.com/) account. Alternatively, you may configure any other SMTP-compatible email service. See "5.2 Environment Configuration" for details.
 
-# 4. Download and Install Escapp
+# 4. <a name="install">Download and Install Escapp</a>
 
 ## 4.1 Clone the Repository
 
@@ -75,7 +84,7 @@ cd escapp
 npm install
 ```
 
-# 5. Database Setup
+# 5. <a name="database">Database and Environment Setup</a>
 ## 5.1 Create Database
 
 Log in as the PostgreSQL superuser:
@@ -124,7 +133,7 @@ Add the default reusable puzzles:
 npm run default_reusable_puzzles
 ```
 
-# 6. Production Deployment
+# <a name="production">6. Production Deployment</a>
 ## 6.1 SSL Certificates
 
 Ensure your SSL certificates are available on the server, or update the paths in the .env file accordingly.
@@ -179,7 +188,7 @@ sudo npm run start_production_pm2
 ```
 
 
-# 7. How to update Escapp to the latest version in a production instance
+# 7. <a name="update">How to update Escapp to the latest version in a production instance</a>
 
 To update Escapp to the latest version and redeploy:
 ```shell
@@ -192,7 +201,7 @@ sudo pm2 stop 0
 sudo npm run start_production_pm2 
 ```
 
-# 8. Development Mode
+# 8. <a name="development">Development Mode</a>
 
 The following steps are intended only for local development.
 
