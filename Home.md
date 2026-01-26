@@ -5,7 +5,7 @@ Escapp is an open-source web platform designed to support teachers in creating, 
     - [Installation and deployment](https://github.com/IGLUE-project/escapp/wiki/Installation)
     - [API documentation](https://github.com/IGLUE-project/escapp/wiki/API-Documentation)
         - [REST API](https://github.com/IGLUE-project/escapp/wiki/REST-API-Documentation)
-        - [Websockets API](https://github.com/IGLUE-project/escapp/wiki/Websockets-API-Documentation)
+        - [WebSockets API](https://github.com/IGLUE-project/escapp/wiki/Websockets-API-Documentation)
     - [Escapp client](https://github.com/IGLUE-project/escapp_client)
 
 
