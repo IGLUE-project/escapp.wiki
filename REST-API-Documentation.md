@@ -22,7 +22,6 @@ This endpoint allows you to authenticate in Escapp and verify whether you are al
 | `password` | User password |
 | `token` | Instead of the password you can provide the user token |
 
-Instead of the password you can provide the user token.
 
 #### Sample request
 
@@ -275,39 +274,6 @@ fetch("https://escapp.example.com/api/escapeRooms/1/puzzles/1/check_solution", {
 ### Response
 
 Same structure as the Submit Puzzle Solution endpoint. The key difference is that even if `correctAnswer` is `true`, the puzzle will NOT be marked as solved in the system.
-
----
-
-## Get Tags
-
-This endpoint returns a list of subject tags for autocomplete suggestions. This endpoint does not require authentication.
-
-### Request
-
-| Method | Endpoint |
-|--------|----------|
-| `GET` | `/api/tags` |
-
-**Query Parameters:**
-- `q` (optional): Search query to filter tags
-
-#### Sample request
-
-```javascript
-fetch("https://escapp.example.com/api/tags?q=math")
-.then(res => res.json())
-.then(res => console.log(res));
-```
-
-### Response
-
-Returns an array of tag strings matching the query.
-
-#### Sample response
-
-```javascript
-["Mathematics", "Mathematical Logic", "Math Games"]
-```
 
 ---
 
