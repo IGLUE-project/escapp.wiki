@@ -59,7 +59,7 @@ sudo systemctl status postgresql
 
 # 3. External Services
 
-Escapp requires an email delivery service. You may create a [SendGrid](https://sendgrid.com/) account. Alternatively, you may configure any other SMTP-compatible email service.
+Escapp requires an email delivery service. You may create a [SendGrid](https://sendgrid.com/) account. Alternatively, you may configure any other SMTP-compatible email service. See "5.2 Environment Configuration" for details.
 
 # 4. Download and Install Escapp
 
