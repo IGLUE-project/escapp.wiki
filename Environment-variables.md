@@ -24,7 +24,7 @@ This document explains each environment variable in the `.env` file.
 | `WHITELIST_DOMAINS` | Comma-separated list of email domains allowed for student registration. If empty, all domains are allowed | `alumnos.upm.es,student.uef.fi` |
 | `TEACHER_DOMAINS` | Comma-separated list of email domains that automatically identify users as teachers | `upm.es,uef.fi` |
 | `DISABLE_CHOOSING_ROLE` | When `true`, users cannot choose their role during registration. Role is determined by email domain | `false` |
-| `ENABLE_TEACHER_PERSONAL_INFO` | When `true`, teachers are required to provide additional personal information during registration | `false` |
+| `ENABLE_TEACHER_PERSONAL_INFO` | When `true`, teachers are are allowed to see the personal information of the participants in their escape rooms | `false` |
 | `EMAIL_VALIDATION_STUDENT` | When `true`, students must verify their email address before accessing the platform | `true` |
 | `EMAIL_VALIDATION_TEACHER` | When `true`, teachers must verify their email address before accessing the platform | `true` |
 
@@ -39,7 +39,7 @@ This document explains each environment variable in the `.env` file.
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `MAIL_PROVIDER` | Email provider type. Currently only `smtp` is supported | `smtp` |
+| `MAIL_PROVIDER` | Email provider type. Currently only `smtp` and Sendgrid are supported | `smtp` |
 | `SMTP_HOST` | SMTP server hostname | `mail.smtp2go.com` |
 | `SMTP_PORT` | SMTP server port. Common values: `587` (TLS), `465` (SSL), `25` (unencrypted) | `587` |
 | `SMTP_SECURE` | Set to `true` only if using SSL on port 465. For TLS on port 587, use `false` | `false` |
