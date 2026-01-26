@@ -138,8 +138,7 @@ Example paths:
 
 ## 6.2 Legal Documents
 
-Upload the Privacy Policy, Terms of Use, and Cookie Policy ***for each supported language***.
-Files may be provided in HTML or PDF format.
+Upload the Terms of Use, Privacy Policy, and Cookie Policy. Files may be provided in HTML or PDF format. You may provide different files for each supported language.
 
 Example structure:
 ```
@@ -178,7 +177,9 @@ Start Escapp using PM2:
 ```shell
 sudo npm run start_production_pm2
 ```
-## 6.7 (Optional) Update Escapp
+
+
+# 7. Update Escapp to the latest version
 
 To update Escapp to the latest version and redeploy:
 ```shell
@@ -191,7 +192,7 @@ sudo pm2 stop 0
 sudo npm run start_production_pm2 
 ```
 
-# 7. Development Mode
+# 8. Development Mode
 
 The following steps are intended only for local development.
 
