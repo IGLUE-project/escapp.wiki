@@ -76,7 +76,7 @@ npm install
 ```
 
 # 5. Database Setup
-## 5.1 Create Database and User
+## 5.1 Create Database
 
 Log in as the PostgreSQL superuser:
 ```shell
