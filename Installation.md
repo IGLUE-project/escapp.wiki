@@ -179,7 +179,7 @@ sudo npm run start_production_pm2
 ```
 
 
-# 7. Update Escapp to the latest version
+# 7. How to update Escapp to the latest version in a production instance
 
 To update Escapp to the latest version and redeploy:
 ```shell
@@ -196,14 +196,14 @@ sudo npm run start_production_pm2
 
 The following steps are intended only for local development.
 
-## 7.1 (Optional) Seed the Database
+## 8.1 (Optional) Seed the Database
 
 Populate the database with sample users and data:
 ```shell
 npm run seed_local
 ```
 
-## 7.2 Run the Development Server
+## 8.2 Run the Development Server
 ```shell
 npm run dev
 ```
